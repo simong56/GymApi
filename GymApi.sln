@@ -1,6 +1,6 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Edzoterem", "Edzoterem\Edzoterem.csproj", "{76A3570B-9D59-4046-8E44-0B5B81EA2D2D}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GymApi", "GymApi\GymApi.csproj", "{76A3570B-9D59-4046-8E44-0B5B81EA2D2D}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
