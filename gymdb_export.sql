@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Dec 10, 2026 at 10:13 AM
+-- Generation Time: Dec 10, 2026 at 10:19 AM
 -- Server version: 12.3.4-MariaDB
 -- PHP Version: 8.5.13
 
@@ -84,6 +84,17 @@ CREATE TABLE `memberlesson` (
   `memberId` char(36) NOT NULL,
   `lessonId` char(36) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+--
+-- Dumping data for table `memberlesson`
+--
+
+INSERT INTO `memberlesson` (`memberId`, `lessonId`) VALUES
+('49aece7e-4543-5b62-b8ef-5f0467456b24', '6c31891f-f469-11f1-a9ec-4a551ae10736'),
+('13e0f829-3f8d-5937-b142-d17b1ea036a7', '6c318930-f469-11f1-a9ec-4a551ae10736'),
+('074cf39a-fbe6-57d2-b25c-0c42b5eab773', '6c318995-f469-11f1-a9ec-4a551ae10736'),
+('42342b60-476d-5ec3-8853-230fe538914e', '6c3189a6-f469-11f1-a9ec-4a551ae10736'),
+('074cf39a-fbe6-57d2-b25c-0c42b5eab773', '6c318a0a-f469-11f1-a9ec-4a551ae10736');
 
 -- --------------------------------------------------------
 
