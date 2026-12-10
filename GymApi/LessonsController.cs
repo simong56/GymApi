@@ -132,13 +132,66 @@ public class LessonsController : ControllerBase
         try
         {
             if (id == null
-                || newLessonDto.Name == null
-                || newLessonDto.Trainer == null
-                || newLessonDto.DurationMinutes == null
-                || newLessonDto.Level == null)
+                || newLessonDto == null
+                || string.IsNullOrWhiteSpace(newLessonDto.Name)
+                || string.IsNullOrWhiteSpace(newLessonDto.Trainer)
+                || newLessonDto.DurationMinutes <= 0
+                || newLessonDto.Level <= 0)
             {
                 return BadRequest(new { message = "Hiányzó vagy hibás adatok", result = (object?)null });
             }
+            
+            var lesson = await _context.Lessons.FindAsync(id);
+            if (lesson == null)
+                return NotFound(new { message = "Nincs ilyen azonosítójú óra", result = (object?)null });
+            
+            if (await _context.Lessons.AnyAsync(l => l.Name == newLessonDto.Name && l.Id != id))
+                return Conflict(new { message = "Már van ilyen nevű óra", result = (object?)null });
+            
+            lesson.Name = newLessonDto.Name;
+            lesson.Trainer = newLessonDto.Trainer;
+            lesson.DurationMinutes = newLessonDto.DurationMinutes;
+            lesson.Level = newLessonDto.Level;
+            
+            await _context.SaveChangesAsync();
+            
+            return Ok(new
+            {
+                message = "Az óra sikeresen módosítva",
+                result = new { lesson.Id, lesson.Name, lesson.Trainer, lesson.DurationMinutes, lesson.Level, lesson.RegTime }
+            });
+        }
+        catch (Exception ex)
+        {
+            return BadRequest(new { message = "Hiba történt: " + ex.Message, result = (object?)null });
+        }
+    }
+
+    [HttpDelete("/lessons/deleteLesson")]
+    public async Task<IActionResult> DeleteLessonById([FromQuery] Guid? id)
+    {
+        try
+        {
+            if (id == null)
+            {
+                return BadRequest(new { message = "Hiányzó vagy hibás azonosító", result = (object?)null });
+            }
+
+            var lesson = await _context.Lessons.FindAsync(id);
+            if (lesson == null)
+            {
+                return NotFound(new { message = "Nincs ilyen azonosítójú óra", result = (object?)null });
+            }
+
+            _context.Lessons.Remove(lesson);
+
+            await _context.SaveChangesAsync();
+
+            return Ok(new
+            {
+                message = "Az óra sikeresen törölve",
+                result = new { lesson.Id, lesson.Name, lesson.Trainer, lesson.DurationMinutes, lesson.Level, lesson.RegTime }
+            });
         }
         catch (Exception ex)
         {
