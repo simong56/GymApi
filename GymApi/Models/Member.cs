@@ -16,4 +16,6 @@ public partial class Member
     public int BirthYear { get; set; }
 
     public DateTime? RegTime { get; set; }
+
+    public virtual ICollection<Lesson> Lessons { get; set; } = new List<Lesson>();
 }
